@@ -1,0 +1,2 @@
+# Only for AnthropicExtractor (live model). Offline demo/tests/eval do not need it.
+anthropic>=0.40.0
