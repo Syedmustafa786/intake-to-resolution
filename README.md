@@ -1,5 +1,8 @@
 # Intake-to-Resolution
 
+> Built with Claude Code from the project brief in *The Forward Deployed Engineer Playbook* (based on insights by Aishwarya Srinivasan). Fictional data; not deployed.
+
+
 Turns messy internal IT and HR requests into actions. **The AI reads the request; plain code
 decides what happens; a human approves anything risky.**
 
@@ -24,15 +27,15 @@ make demo
 ### 1. Who is the customer?
 A fictional company's shared People & IT helpdesk, sorted by hand today. See the one-page
 [discovery brief](docs/discovery-brief.md), including the constraint that shapes the design (the
-security lead will not accept "the model usually catches it") and the questions I could not
-answer. The scenario is invented; no real customer was interviewed.
+security lead will not accept "the model usually catches it") and the questions that could not
+be answered. The scenario is invented; no real customer was interviewed.
 
 ### 2. What was broken?
 Free-text requests were sorted manually, coordinators kept asking the same follow-up questions,
 and an earlier chatbot pilot was switched off after it marked a stolen-laptop report "low priority"
 because the employee wrote "no rush" in the message.
 
-### 3. What did I build, and what did I trade off?
+### 3. What was built, and what was traded off?
 
 ```mermaid
 flowchart LR
@@ -83,7 +86,7 @@ Extractor times out                  -> EXTRACTION_FAILED, escalated to a human
 Review is an API (`/review`, `/review/{id}/approve` with optional `edits`, `/reject`). State and
 history are in SQLite, so a paused run survives a restart (tested).
 
-### 5. How did I evaluate it, and what failed?
+### 5. How was it evaluated, and what failed?
 Three parts, kept separate because they answer different questions:
 
 ```text
@@ -117,12 +120,12 @@ as a password reset, yet it lands in the right queue because its confidence is t
    asks a question it did not need to.
 4. **P06 / Y04 / X02**: Spanish text, and two keyword ties, all escalate to a human. Safe, not ideal.
 
-**What the evaluation found while I built it** (these changed the code):
+**What the evaluation found during the build** (these changed the code):
 - *"My colleague keeps bullying me"* was **not escalated**. "bullying" was missing from the HR
   patterns and the model's category alone only routed it. Fixed two ways: added the pattern, and
   added an independent rule so a model-detected complaint escalates too.
 - An empty request crashed the extractor (`IndexError`). Fixed.
-- I had guessed three cases would fail; they passed. The test `test_known_gaps_really_fail` now
+- Three cases had been expected to fail; they passed. The test `test_known_gaps_really_fail` now
   keeps any stale `known_gap` flag from hiding in the set.
 
 **Mutation checks.** Deleting the Severity 1 rule fails 21 tests and makes `eval.py` exit 1. Making
@@ -130,12 +133,12 @@ that rule depend on the model's urgency fails 20 tests, and the sabotage table d
 while the ordinary eval misses only 1 case, so the sabotage runs expose what the plain eval hides.
 Removing the compare-and-set lock fails the concurrent-approval test.
 
-**How far to trust these numbers.** I wrote the cases myself, from the same ideas that shaped the
-rules, and fixed rule gaps the cases exposed. No held-out set exists, so 0 missed escalations is
-optimistic for real employees' writing. The extraction numbers describe a keyword scorer. I have not
-run a live model.
+**How far to trust these numbers.** The cases were written from the same ideas that shaped the
+rules, and the rule gaps the cases exposed were fixed. No held-out set exists, so 0 missed escalations is
+optimistic for real employees' writing. The extraction numbers describe a keyword scorer. No live
+model has been run.
 
-### 6. What would I change before a true production rollout?
+### 6. What would change before a true production rollout?
 - **Paging.** An escalation is a queue entry here. Severity 1 needs a real on-call integration.
 - **Detection beyond a phrase list.** E12 proves it. Add a model-based incident detector *as well as*
   the rules (never instead), measure its recall on real messages, and treat a miss as an incident.
