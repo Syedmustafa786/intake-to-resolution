@@ -35,7 +35,7 @@ IT security, payroll, benefits, and HR people partners.
 Real ticketing integration, single sign-on, languages other than English, attachments,
 multi-turn conversations with the requester, and any customer-facing use.
 
-## Open questions I could not answer without a real customer
+## Open questions that need a real customer
 - How many reviews per day can the team realistically absorb? (That sets how much auto-drafting is wise.)
-- Which phrases do employees really use to describe an incident? My rule list is a guess.
+- Which phrases do employees really use to describe an incident? The rule list is a guess.
 - Is routing a request to the wrong team worse than asking one extra question?
